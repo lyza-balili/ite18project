@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Art Museum</title>
+
+    <!-- A-Frame core -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+  </head>
+
+  <body>
+    <!-- MAIN SCENE -->
+    <a-scene
+      renderer="colorManagement: true; shadowMap.enabled: true; physicalLights: true"
+      fog="type: exponential; color: #0f0f0f; density: 0.008">
+      
+      <!-- ====== ASSETS (Models & Textures) ====== -->
+      <a-assets>
+        <!-- David 3D Model -->
+        <a-asset-item id="david" src="assets/david/scene.gltf"></a-asset-item>
+        <a-asset-item id="bernini" src="assets/bernini/scene.gltf"></a-asset-item>
+        <a-asset-item id="madona" src="assets/madona/scene.gltf"></a-asset-item>
+        <a-asset-item id="shrine" src="assets/shrine/scene.gltf"></a-asset-item>
+        <a-asset-item id="goddess" src="assets/goddess/scene.gltf"></a-asset-item>
+        <a-asset-item id="medusa" src="assets/medusa/scene.gltf"></a-asset-item>
+        <a-asset-item id="adam" src="assets/adam/scene.gltf"></a-asset-item>
+        <a-asset-item id="isis" src="assets/isis/scene.gltf"></a-asset-item>
+        <a-asset-item id="beethoven" src="assets/beethoven/scene.gltf"></a-asset-item>
+        <a-asset-item id="perikles" src="assets/perikles/scene.gltf"></a-asset-item>
+        <a-asset-item id="tusculum" src="assets/tusculum/scene.gltf"></a-asset-item>
+        
+
+        <a-asset-item id="rail" src="assets/rail/scene.gltf"></a-asset-item>
+        <a-asset-item id="bench" src="assets/bench/scene.gltf"></a-asset-item>
+        <a-asset-item id="pedestal" src="assets/pedestal/scene.gltf"></a-asset-item>
+
+        
+        <!-- Textures -->
+        <img id="floorTex" src="assets/floor.jpg" />
+        <img id="floorMainTex" src="assets/floor/Wood_Floor_014_basecolor.png" />
+        <img id="wallTex" src="assets/wall.jpg" />
+        <img id="ceilingTex" src="assets/ceiling.jpg" />
+        <!-- Ceiling Drop Tiles PBR Textures -->
+        <img id="ceilingBasecolor" src="assets/ceiling/Ceiling_Drop_Tiles_001_basecolor.jpg" />
+        <img id="ceilingNormal" src="assets/ceiling/Ceiling_Drop_Tiles_001_normal.jpg" />
+        <img id="ceilingRoughness" src="assets/ceiling/Ceiling_Drop_Tiles_001_roughness.jpg" />
+        <img id="ceilingAO" src="assets/ceiling/Ceiling_Drop_Tiles_001_ambientOcclusion.jpg" />
+        <img id="ceilingHeight" src="assets/ceiling/Ceiling_Drop_Tiles_001_height.png" />
+        <img id="wallTexture" src="assets/wall-texture.jpg" />
+        <img id="framePortraitTex" src="assets/frame/frame-portrait.png" />
+        <img id="frameLandscapeTex" src="assets/frame/frame-landscape.png" />
+
+        <!-- Main room paintings -->
+        <!-- Floating paintings --> 
+        <img id="p1-front" src="assets/artworks/main-room/panel/p1-front.jfif" />
+        <img id="p2-front" src="assets/artworks/main-room/panel/p2-front.jfif" />
+        <img id="p3-front" src="assets/artworks/main-room/panel/p3-front.jfif" />
+        <img id="p4-front" src="assets/artworks/main-room/panel/p4-front.jfif" />
+        <img id="p5-front" src="assets/artworks/main-room/panel/p5-front.jfif" />
+
+        <!-- Right-wall paintings (row) -->
+        <img id="r1" src="assets/artworks/main-room/right-wall/r1.jfif" />
+        <img id="r2" src="assets/artworks/main-room/right-wall/r2.jfif" />
+        <img id="r3" src="assets/artworks/main-room/right-wall/r3.jfif" />
+
+        <!-- Left-wall paintings (row) -->
+        <img id="l1" src="assets/artworks/main-room/left-wall/l1.jfif">
+        <img id="l2" src="assets/artworks/main-room/left-wall/l2.jfif">
+        <img id="l3" src="assets/artworks/main-room/left-wall/l3.jfif">
+
+        <!-- Left-room paintings -->
+        <img id="c1" src="assets/artworks/left-room/c1.jfif">
+        <img id="c2" src="assets/artworks/left-room/c2.jfif">
+        <img id="c3" src="assets/artworks/left-room/c3.jfif">
+
+        <!-- Right-room paintings -->
+        <img id="right-l1" src="assets/artworks/right-room/l1.jfif">
+        <img id="right-l2" src="assets/artworks/right-room/l2.jfif">
+        <img id="right-l3" src="assets/artworks/right-room/l3.jfif">
+        <img id="right-l4" src="assets/artworks/right-room/l4.jfif">
+        <img id="right-r1" src="assets/artworks/right-room/r1.jfif">
+        <img id="right-r2" src="assets/artworks/right-room/r2.jfif">
+        <img id="right-r3" src="assets/artworks/right-room/r3.jfif">
+        <img id="right-r4" src="assets/artworks/right-room/r4.jfif">
+        <img id="right-c1" src="assets/artworks/right-room/c1.jfif">
+        <img id="right-c2" src="assets/artworks/right-room/c2.jfif">
+      
+      </a-assets>
+
+      <!-- ====== SKY (background color) ====== -->
+      <a-sky color="#0f0f0f"></a-sky>
+
+      <!-- ====== FLOOR ====== -->
+      <a-plane
+        position="0 0 -4"
+        rotation="-90 0 0"
+        width="30"
+        height="30"
+        material="src: #floorMainTex; repeat: 8 8; metalness: 0; roughness: 0.8"
+        shadow="receive: true"
+      ></a-plane>
+
+      <!-- ====== CEILING ====== -->
+      <a-plane
+        position="0 10 -4"
+        rotation="90 0 0"
+        width="30"
+        height="30"
+        material="shader: standard; src: #ceilingBasecolor; normalMap: #ceilingNormal; roughnessMap: #ceilingRoughness; aoMap: #ceilingAO; repeat: 6 6; roughness: 0.9; metalness: 0"
+      ></a-plane>
+
+      <!-- ====== WALLS====== -->
+      <!-- MAIN ROOM WALLS -->
+      <!-- Front Wall -->
+      <a-box
+      position="0 5 10.7"
+      rotation="0 180 0"
+      width="30" height="10" depth="0.6"
+      material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+      shadow="cast: true; receive: true">
+      </a-box>
+
+      <!-- Back Wall -->
+      <a-box 
+        position="0 5 -19.3" 
+        rotation="0 0 0" 
+        width="30" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+
+      <!-- Left Wall -->
+      <a-box 
+        position="-14.7 5 1" 
+        rotation="0 90 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+      
+        <!-- Left Wall Side Section -->
+        <a-box 
+          position="-14.7 5 -16.5" 
+          rotation="0 90 0" 
+          width="5" height="10" depth="0.6"
+          material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+          shadow="receive: true">
+        </a-box>
+        
+        <!-- Left Wall (above door) Section -->
+        <a-box 
+          position="-14.7 8.5 -11.5" 
+          rotation="0 90 0" 
+          width="5" height="3" depth="0.6"
+          material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+          shadow="receive: true">
+        </a-box>
+
+      <!-- Right Wall-->
+      <a-box 
+        position="14.7 5 1" 
+        rotation="0 -90 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+
+        <!-- Right Wall Side Section -->
+        <a-box 
+          position="14.7 5 -16.5" 
+          rotation="0 -90 0" 
+          width="5" height="10" depth="0.6"
+          material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+          shadow="receive: true">
+        </a-box>
+        
+        <!-- Right Wall (above door) Section -->
+        <a-box 
+          position="14.7 8.5 -11.5" 
+          rotation="0 -90 0" 
+          width="5" height="3" depth="0.6"
+          material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+          shadow="receive: true">
+        </a-box>
+
+      <!-- ====== BASEBOARDS (SKIRTING) ====== -->
+      <!-- Main room baseboards -->
+      <!-- Back wall baseboard (behind entrance, z=10.4) -->
+      <a-box position="0 0.15 10.4" width="30" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Front wall baseboard (ahead of entrance, z=-19.0) -->
+      <a-box position="0 0.15 -19.0" width="30" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Left wall baseboard (left side when facing forward, x=-14.4) -->
+      <a-box position="-14.4 0.15 1" rotation="0 90 0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Left wall baseboard - back section (left side, back area, x=-14.4, z=-16.5) -->
+      <a-box position="-14.4 0.15 -16.5" rotation="0 90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Right wall baseboard (right side when facing forward, x=14.4) -->
+      <a-box position="14.4 0.15 1" rotation="0 -90 0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Right wall baseboard - back section (right side, back area, x=14.4, z=-16.5) -->
+      <a-box position="14.4 0.15 -16.5" rotation="0 -90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+
+      <!------------------------------------------ LEFT ROOM WALLS -->
+      <!-- Left Room Ceiling -->
+      <a-plane 
+        position="-25 10 -11.5" 
+        rotation="90 0 0" 
+        width="20" height="15" 
+        material="shader: standard; src: #ceilingBasecolor; normalMap: #ceilingNormal; roughnessMap: #ceilingRoughness; aoMap: #ceilingAO; repeat: 4 4; roughness: 0.9; metalness: 0">
+      </a-plane>
+
+      <!-- Left Room Back Wall -->
+      <a-box 
+        position="-34.7 5 -11.5" 
+        rotation="0 90 0" 
+        width="15" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+
+      <!-- Left Room Right Wall -->
+      <a-box 
+        position="-25 5 -19.3" 
+        rotation="0 0 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+
+      <!-- Left Room Left Wall -->
+      <a-box 
+        position="-25 5 -3.7" 
+        rotation="0 180 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="receive: true">
+      </a-box>
+
+      <!-- Left room baseboards -->
+      <a-box position="-34.4 0.15 -11.5" rotation="0 90 0" width="15" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="-25 0.15 -19.0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="-25 0.15 -4.0" rotation="0 180 0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+
+      <a-box position="-15 0.15 -16.5" rotation="0 90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="-14.7 0.15 -14" rotation="0 180 0" width="0.75" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="-15 0.15 -6.5" rotation="0 90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="-14.7 0.15 -9" rotation="0 180 0" width="0.75" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      
+      <a-box position="-15 0.15 -6.5" rotation="0 90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <!-- Left Room Light -->
+      <a-entity 
+        position="-25 5 -11.5" 
+        light="type: point; intensity: 0.5; distance: 20; color: #fff5e6">
+      </a-entity>
+    
+
+      <!-- ================= SCULPTURES ================= -->
+
+<a-entity position="-32 0 -17.5">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#shrine" position="0 3.3 0.1" scale="15 15 15" rotation="0 0 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+
+<a-entity position="-28 0 -17.5">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#goddess" position="0.1 3.3 0.2" scale="3 3 3" rotation="0 -20 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+
+<a-entity position="-23 0 -17.5">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#adam" position="0 3.2 -0.1" scale="1 1 1" rotation="0 0 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+
+<a-entity position="-18 0 -17.5">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#medusa" position="0 3.1 0" scale="1.5 1.5 1.5" rotation="0 0 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+
+<!-- ================= FLOOR, CEILING & WALLS  ================= -->
+<!-- Floor -->
+<a-plane position="-25 0 -11.5" rotation="-90 0 0" width="20" height="15" 
+         material="src: #floorMainTex; repeat: 6 6; metalness: 0; roughness: 0.8" shadow="receive: true"></a-plane>
+
+         <!-- ====== LEFT ROOM BENCH (3D MODEL) ====== -->
+<a-entity
+  gltf-model="#bench"
+  position="-25 0 -11.5"
+  rotation="0 90 0"
+  scale="2 2 2"
+  shadow="cast: true; receive: true">
+</a-entity>
+
+<!-- Ceiling -->
+<a-plane position="-25 10 -11.5" rotation="90 0 0" width="20" height="15" 
+         material="shader: standard; src: #ceilingBasecolor; normalMap: #ceilingNormal; roughnessMap: #ceilingRoughness; aoMap: #ceilingAO; repeat: 4 4; roughness: 0.9; metalness: 0"></a-plane>
+
+
+<!-- ================= FRAMES  ================= -->
+<a-entity position="-34.33 4 -15.5" rotation="0 90 0">
+  <a-box width="3.7" height="2.7" depth="0.05" color="#4b2e2e"></a-box>
+  <a-plane width="3.5" height="2.5" position="0 0 0.05" material="src: #c1" a rtwork-interaction="artworkId: c1; frameOrientation: landscape"></a-plane>
+  <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+</a-entity>
+
+<a-entity position="-34.33 4 -11.5" rotation="0 90 0">
+  <a-box width="3" height="3" depth="0.05" color="#4b2e2e"></a-box>
+  <a-plane width="2.8" height="2.8" position="0 0 0.05" material="src: #c2" artwork-interaction="artworkId: c2; frameOrientation: landscape"></a-plane>
+  <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+</a-entity>
+
+<a-entity position="-34.33 4 -7.5" rotation="0 90 0">
+  <a-box width="3.7" height="2.7" depth="0.05" color="#4b2e2e"></a-box>
+  <a-plane width="3.5" height="2.5" position="0 0 0.05" material="src: #c3" artwork-interaction="artworkId: c3; frameOrientation: landscape"></a-plane>
+  <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+</a-entity>
+
+<!-- ================= SCULPTURES ON FRONT WALL ================= -->
+
+<a-entity position="-32 0 -5.5" rotation="0 180 0">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#isis" position="2.3 3 3.7" scale="0.3 0.3 0.3" rotation="0 30 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+<a-entity position="-28 0 -5.5" rotation="0 180 0">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#perikles" position="0 3 -0.1" scale="3 3 3" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+<a-entity position="-23 0 -5.5" rotation="0 180 0">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#tusculum" position="0 3.1 0.4" rotation="0 90 0" scale="0.9 0.9 0.9" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+<a-entity position="-18 0 -5.5" rotation="0 180 0">
+  <a-entity gltf-model="#pedestal" position="0 0 0" scale="0.2 0.2 0.2" shadow="cast: true; receive: true"></a-entity>
+  <a-entity gltf-model="#beethoven" position="-0.3 3 -0.4" scale="0.4 0.4 0.4" rotation="0 30 0" shadow="cast: true"></a-entity>
+  <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true" position="0 7 4" rotation="-45 0 0"></a-entity>
+</a-entity>
+
+      <!-- Right Room Floor -->
+      <a-plane 
+        position="25 0 -11.5" 
+        rotation="-90 0 0" 
+        width="20" height="15" 
+        material="src: #floorMainTex; repeat: 4 4; metalness: 0; roughness: 0.8" 
+        shadow="receive: true">
+      </a-plane>
+
+      <!-- Right Room Ceiling -->
+      <a-plane 
+        position="25 10 -11.5" 
+        rotation="90 0 0" 
+        width="20" height="15" 
+        material="shader: standard; src: #ceilingBasecolor; normalMap: #ceilingNormal; roughnessMap: #ceilingRoughness; aoMap: #ceilingAO; repeat: 2 2; roughness: 0.9; metalness: 0">
+      </a-plane>
+
+      <!-- Right Room Back Wall -->
+      <a-box 
+        position="34.7 5 -11.5" 
+        rotation="0 -90 0" 
+        width="15" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="cast: true; receive: true">
+      </a-box>
+
+      <!-- Right Room Left Wall -->
+      <a-box 
+        position="25 5 -19.3" 
+        rotation="0 0 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="cast: true; receive: true">
+      </a-box>
+
+      <!-- Right Room Right Wall -->
+      <a-box 
+        position="25 5 -3.7" 
+        rotation="0 180 0" 
+        width="20" height="10" depth="0.6"
+        material="shader: standard; color: #3A4A57; src: #wallTexture; roughnessMap: #wallTexture; roughness: 0.95; metalness: 0; repeat: 4 3"
+        shadow="cast: true; receive: true">
+      </a-box>
+
+      <!-- Right room baseboards -->
+      <a-box position="34.4 0.15 -11.5" rotation="0 -90 0" width="15" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="25 0.15 -19.0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="25 0.15 -4.0" rotation="0 180 0" width="20" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+
+      <!-- Mirrored baseboards from left room -->
+      <a-box position="15 0.15 -16.5" rotation="0 -90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="14.7 0.15 -14" rotation="0 180 0" width="0.75" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="15 0.15 -6.5" rotation="0 -90 0" width="5" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+      <a-box position="14.7 0.15 -9" rotation="0 180 0" width="0.75" height="0.3" depth="0.15" material="color: #d8d0c4; roughness: 0.6; metalness: 0" shadow="receive: true"></a-box>
+
+      <!-- Right Room Light -->
+      <a-entity 
+        position="25 5 -11.5" 
+        light="type: point; intensity: 0.5; distance: 20; color: #fff5e6">
+      </a-entity>
+
+      <!-- Right Room Wall Artworks -->
+      <!-- Back wall (center) -->
+      <a-entity position="34.2 3.5 -8.5" rotation="0 -90 0">
+        <a-plane width="4.5" height="2.5" material="src: #right-c1" artwork-interaction="artworkId: right-c1"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 60; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="34.2 3.5 -14.5" rotation="0 -90 0">
+        <a-plane width="4.5" height="2.5" material="src: #right-c2" artwork-interaction="artworkId: right-c2" ></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 60; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+
+      <!-- Left wall (facing +Z) -->
+      <a-entity position="18 3.5 -18.95" rotation="0 0 0">
+        <a-plane width="2.4" height="3" material="src: #right-l1" artwork-interaction="artworkId: right-l1"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="22.5 3.5 -18.95" rotation="0 0 0">
+        <a-plane width="2.4" height="3" material="src: #right-l2" artwork-interaction="artworkId: right-l2"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="27.5 3.5 -18.95" rotation="0 0 0">
+        <a-plane width="2.4" height="3" material="src: #right-l3" artwork-interaction="artworkId: right-l3"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="32 3.5 -18.95" rotation="0 0 0">
+        <a-plane width="2.4" height="3" material="src: #right-l4" artwork-interaction="artworkId: right-l4"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+
+      <!-- Right wall (facing -Z) -->
+      <a-entity position="18 3.5 -4.05" rotation="0 180 0">
+        <a-plane width="2.4" height="3" material="src: #right-r1" artwork-interaction="artworkId: right-r1" shadow="cast: true; receive: true"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5 castShadow: true;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="22.5 3.5 -4.05" rotation="0 180 0">
+        <a-plane width="2.4" height="3" material="src: #right-r2" artwork-interaction="artworkId: right-r2" shadow="cast: true; receive: true"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5 castShadow: true;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="27.5 3.5 -4.05" rotation="0 180 0">
+        <a-plane width="2.4" height="3" material="src: #right-r3" artwork-interaction="artworkId: right-r3" shadow="cast: true; receive: true"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5 castShadow: true;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+      <a-entity position="32 3.5 -4.05" rotation="0 180 0">
+        <a-plane width="2.4" height="3" material="src: #right-r4" artwork-interaction="artworkId: right-r4" shadow="cast: true; receive: true"></a-plane>
+        <a-entity light="type: spot; intensity: 1; angle: 50; penumbra: 0.5; castShadow: true;" position="0 2 2" rotation="-23 0 0"></a-entity>
+      </a-entity>
+
+
+      <!-- ====== RIGHT WALL PAINTINGS ====== -->
+<a-entity position="14.20 4 -6" rotation="0 -90 0">
+  <a-plane width="4" height="2" material="src: #r1" artwork-interaction="artworkId: r1"></a-plane>
+</a-entity>
+
+<a-entity position="14.20 4 0" rotation="0 -90 0">
+  <a-plane width="4" height="2" material="src: #r2" artwork-interaction="artworkId: r2"></a-plane>
+</a-entity>
+
+<a-entity position="14.20 4 6" rotation="0 -90 0">
+  <a-plane width="4" height="2" material="src: #r3" artwork-interaction="artworkId: r3"></a-plane>
+</a-entity>
+
+<!-- ====== LEFT WALL PAINTINGS ====== -->
+<a-entity position="-14.20 4 -6" rotation="0 90 0">
+  <a-plane width="4" height="2" material="src: #l1" artwork-interaction="artworkId: l1"></a-plane>
+</a-entity>
+
+<a-entity position="-14.20 4 0" rotation="0 90 0">
+  <a-plane width="4" height="2" material="src: #l2" artwork-interaction="artworkId: l2"></a-plane>
+</a-entity>
+
+<a-entity position="-14.20 4 6" rotation="0 90 0">
+  <a-plane width="4" height="2" material="src: #l3" artwork-interaction="artworkId: l3"></a-plane>
+</a-entity>
+
+      <!-- ====== DAVID SCULPTURE WITH SPOTLIGHT ====== -->
+      <a-entity position="0 0 -17.5">
+
+  <!-- Pedestal -->
+  <a-box position="0 0.5 0" width="1.5" height="1" depth="1.5" color="#808080" shadow="cast: true; receive: true"></a-box>
+
+  <!-- David Model on top of pedestal -->
+  <a-entity 
+      gltf-model="#david"
+      position="-1 1 -7"        
+      scale="0.5 0.5 0.5"
+      shadow="cast: true; receive: true">
+  </a-entity>
+
+  <!-- Spotlight illuminating David -->
+  <a-entity 
+      light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true; color: #ffffff"
+      position="0 7 4" 
+      rotation="-45 0 0">
+  </a-entity>
+
+</a-entity>
+ 
+<!-- Sculpture 2 -->
+<a-entity position="0 0 -17.5">
+
+  <a-box position="8 0.5 0" width="1.5" height="1" depth="1.5" color="#808080" shadow="cast: true; receive: true"></a-box>
+
+  <a-entity 
+      gltf-model="#bernini"
+      position="8 1 0"        
+      scale="10 10 10"
+      rotation="0 -45 0"
+      shadow="cast: true; receive: true">
+  </a-entity>
+
+  <a-entity 
+      light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true; color: #ffffff"
+      position="8 7 4" 
+      rotation="-45 0 0">
+  </a-entity>
+
+</a-entity>
+
+<!-- Sculpture 3 -->
+<a-entity position="-8 0 -17.5">
+        <a-box position="0 0.5 0" width="1.5" height="1" depth="1.5" color="#808080" shadow="cast: true; receive: true"></a-box>
+        <a-entity gltf-model="#madona" position="0 1 0" scale="3 3 3" rotation="0 45 0" shadow="cast: true; receive: true"></a-entity>
+        <a-entity light="type: spot; intensity: 3; angle: 30; penumbra: 0.5; castShadow: true; color: #ffffff" position="0 7 4" rotation="-45 0 0"></a-entity>
+      </a-entity>
+
+      <a-entity position="0 0 -16">
+  
+  <a-entity gltf-model="#rail" 
+            position="0 0 0" 
+            scale="3 3 3" 
+            shadow="cast: true">
+  </a-entity>
+
+  <a-entity gltf-model="#rail" 
+            position="-5 0 0" 
+            scale="3 3 3" 
+            shadow="cast: true">
+  </a-entity>
+
+  <a-entity gltf-model="#rail" 
+            position="-10 0 0" 
+            scale="3 3 3" 
+            shadow="cast: true">
+  </a-entity>
+
+  <a-entity gltf-model="#rail" 
+            position="5 0 0" 
+            scale="3 3 3" 
+            shadow="cast: true">
+  </a-entity>
+
+   <a-entity gltf-model="#rail" 
+            position="10 0 0" 
+            scale="3 3 3" 
+            shadow="cast: true">
+  </a-entity>
+
+</a-entity>
+
+      <!-- ====== GLOBAL LIGHTING ====== -->
+      <a-entity light="type: ambient; intensity: 0.25; color: #ffe9d6"></a-entity>
+      <a-entity light="type: hemisphere; color: #fff5e6; groundColor: #3a3a3a; intensity: 0.35"></a-entity>
+      <!-- ====== CENTER FREE-STANDING PANELS (MAIN ROOM ARTS)====== -->
+      <!-- PANEL 1 -->
+      <a-entity id="panel1" position="0 0 -1" rotation="0 0 0">
+
+        <!-- Metal poles -->
+        <a-cylinder position="-1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+        <a-cylinder position="1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+
+        <!-- Base -->
+        <a-box position="0 0.2 0" width="2.3" height="0.3" depth="0.4" color="#f0f0f0"></a-box>
+
+        <!-- Panel surface -->
+        <a-box position="0 3 0" width="2.3" height="3.8" depth="0.12" color="#fff"></a-box>
+
+        <!-- FRONT Painting -->
+        <a-plane position="0 3 0.065" width="1.6" height="2.2" material="src: #p1-front" artwork-interaction="artworkId: p1-front"></a-plane>
+        <a-box position="0 3 0.07" width="1.6" height="2.2" depth="0.06" material="src: #p1-front" artwork-interaction="artworkId: p1-front"></a-box>
+        <a-entity light="type: spot; intensity: 1; angle: 40; penumbra: 0.5" position="0 4.5 1.5" rotation="-30 0 0"></a-entity>
+
+      </a-entity>
+      
+			<!-- PANEL 2 -->
+      <a-entity id="panel2" position="-6 0 -2" rotation="0 50 0">
+
+        <a-cylinder position="-1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+        <a-cylinder position="1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+
+        <a-box position="0 0.2 0" width="2.3" height="0.3" depth="0.4" color="#f0f0f0"></a-box>
+        <a-box position="0 3 0" width="2.3" height="3.6" depth="0.12" color="#fff"></a-box>
+
+        <a-plane position="0 3 0.065" width="1.5" height="1.7" material="src: #p2-front" artwork-interaction="artworkId: p2-front"></a-plane>
+        <a-box position="0 3 0.06" width="1.6" height="1.8" depth="0.06" material="src: #p2-front" artwork-interaction="artworkId: p2-front"></a-box>
+        <a-entity light="type: spot; intensity: 1; angle: 40; penumbra: 0.5" position="0 4.5 1.5" rotation="-30 0 0"></a-entity>
+
+      </a-entity>
+      
+      <!-- PANEL 3  -->
+      <a-entity id="panel3" position="-3.5 0 -4" rotation="0 20 0">
+
+        <!-- Metal poles -->
+        <a-cylinder position="-1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+        <a-cylinder position="1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+
+        <!-- Base -->
+        <a-box position="0 0.2 0" width="2.2" height="0.3" depth="0.4" color="#f0f0f0"></a-box>
+
+        <!-- Panel surface -->
+        <a-box position="0 3 0" width="2.2" height="3.6" depth="0.12" color="#fff"></a-box>
+
+        <!-- FRONT Painting -->
+        <a-plane position="0 3 0.065" width="1.4" height="1.8" material="src: #p3-front" artwork-interaction="artworkId: p3-front"></a-plane>
+        <a-box position="0 3 0.06" width="1.5" height="1.9" depth="0.06" material="src: #p3-front" artwork-interaction="artworkId: p3-front"></a-box>
+        <a-entity light="type: spot; intensity: 1; angle: 40; penumbra: 0.5;" position="0 4.5 1.5" rotation="-30 0 0"></a-entity>
+
+      </a-entity>
+      
+      <!-- PANEL 4  -->
+	    <a-entity id="panel4" position="3.5 0 -4" rotation="0 -20 0">
+
+        <a-cylinder position="-1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+        <a-cylinder position="1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+
+        <a-box position="0 0.2 0" width="2.2" height="0.3" depth="0.4" color="#f0f0f0"></a-box>
+
+        <a-box position="0 3 0" width="2.2" height="3.6" depth="0.12" color="#fff"></a-box>
+
+        <!-- FRONT Painting -->
+        <a-plane position="0 3 0.065" width="1.4" height="1.8" material="src: #p4-front" artwork-interaction="artworkId: p4-front"></a-plane>
+        <a-box position="0 3 0.06" width="1.5" height="1.9" depth="0.06" material="src: #p4-front" artwork-interaction="artworkId: p4-front"></a-box>
+        <a-entity light="type: spot; intensity: 1; angle: 40; penumbra: 0.5;" position="0 4.5 1.5" rotation="-30 0 0"></a-entity>
+
+      </a-entity>
+      
+      <!-- PANEL 5 -->
+      <a-entity id="panel7" position="6 0 -2" rotation="0 -50 0">
+
+        <a-cylinder position="-1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+        <a-cylinder position="1 5 0" radius="0.03" height="10" color="#777"></a-cylinder>
+
+        <a-box position="0 0.2 0" width="2.3" height="0.3" depth="0.4" color="#f0f0f0"></a-box>
+        <a-box position="0 3 0" width="2.3" height="3.6" depth="0.12" color="#fff"></a-box>
+
+        <a-plane position="0 3 0.065" width="1.5" height="1.7" material="src: #p5-front" artwork-interaction="artworkId: p5-front"></a-plane>
+        <a-box position="0 3 0.06" width="1.6" height="1.8" depth="0.06" material="src: #p5-front" artwork-interaction="artworkId: p5-front"></a-box>
+        <a-entity light="type: spot; intensity: 1; angle: 40; penumbra: 0.5" position="0 4.5 1.5" rotation="-30 0 0"></a-entity>
+
+      </a-entity>
+
+      <!-- ====== CAMERA (Player View) ====== -->
+      <a-entity position="0 1.6 3">
+        <a-camera wasd-controls="acceleration: 60">
+          <a-cursor color="#444" scale="0.5 0.5 0.5" raycaster="objects: .clickable"></a-cursor>
+        </a-camera>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
